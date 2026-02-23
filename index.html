@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEMA COMPROMETIDO - SALSIPUEDES</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap');
+
+        :root {
+            /* TODO AL ROJO */
+            --color-principal: #ff2222; 
+            --color-alerta: #ff0000;    
+            --fondo: #0a0000;           
+        }
+
+        body {
+            background-color: var(--fondo);
+            color: var(--color-principal);
+            font-family: 'Share Tech Mono', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 0; 
+            overflow-x: hidden; 
+        }
+
+        /* --- EFECTOS DE PANTALLA CRT --- */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed; 
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.08), rgba(255, 0, 0, 0.02), rgba(200, 0, 0, 0.06));
+            z-index: 2;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: " ";
+            display: block;
+            position: fixed; 
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: radial-gradient(circle, rgba(0,0,0,0) 60%, rgba(15,0,0,0.9) 100%);
+            z-index: 3;
+            pointer-events: none;
+        }
+        /* ------------------------------- */
+
+        #expediente {
+            border: 1px solid rgba(255, 0, 0, 0.4);
+            padding: 30px;
+            max-width: 500px;
+            width: 85%;
+            background: rgba(15, 0, 0, 0.85);
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.2), inset 0 0 20px rgba(0,0,0,1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px dashed rgba(255, 0, 0, 0.5);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            font-family: 'VT323', monospace;
+            font-size: 2.2rem;
+            margin: 10px 0;
+            text-shadow: 2px 2px 0px rgba(255, 0, 0, 0.5);
+            animation: textFlicker 3s infinite alternate;
+        }
+
+        .alert { 
+            color: var(--color-alerta); 
+            font-weight: bold; 
+            font-size: 1.1rem;
+            text-shadow: 0 0 10px var(--color-alerta);
+            animation: blink 0.5s infinite steps(2, start); 
+        }
+
+        .label { 
+            color: #aa3333; 
+            text-transform: uppercase; 
+            font-size: 0.85rem;
+            display: block;
+            margin-top: 15px;
+        }
+        
+        .data { 
+            color: var(--color-principal); 
+            font-size: 1.2rem;
+            margin-bottom: 5px; 
+            display: block;
+            text-shadow: 0 0 5px rgba(255, 0, 0, 0.6);
+        }
+
+        #countdown-container {
+            text-align: center;
+            background: #110000;
+            border: 1px solid var(--color-alerta);
+            margin: 25px 0;
+            padding: 20px;
+            color: var(--color-alerta);
+            box-shadow: inset 0 0 20px rgba(255, 0, 0, 0.3);
+            position: relative;
+        }
+
+        #timer {
+            font-family: 'VT323', monospace;
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            text-shadow: 0 0 12px var(--color-alerta), 2px 2px 0px #000;
+        }
+
+        .instrucciones {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: #ffaaaa;
+            border-left: 3px solid var(--color-alerta);
+            padding-left: 10px;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        .btn-confirmar {
+            display: block;
+            background: transparent;
+            color: var(--color-principal);
+            border: 2px solid var(--color-principal);
+            text-align: center;
+            padding: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 30px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transition: all 0.2s;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
+        }
+
+        .btn-confirmar:hover { 
+            background: var(--color-alerta); 
+            color: #000;
+            border-color: var(--color-alerta);
+            box-shadow: 0 0 25px var(--color-alerta);
+            animation: none;
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes blink { 
+            0% { opacity: 1; }
+            100% { opacity: 0.2; }
+        }
+
+        @keyframes textFlicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; transform: scale(1); }
+            20%, 24%, 55% { opacity: 0.8; transform: scale(1.01); text-shadow: -2px 0 #ff0000, 2px 0 #550000; } 
+        }
+        
+        @keyframes bgGlitch {
+            0% { background: #110000; }
+            2% { background: rgba(255,0,0,0.15); }
+            4% { background: #110000; }
+        }
+        #countdown-container {
+            animation: bgGlitch 8s infinite;
+        }
+
+    </style>
+</head>
+<body>
+
+<div id="expediente">
+    <div class="header">
+        <p class="alert">[ SISTEMA INTERVENIDO ]</p>
+        <h2>EXPEDIENTE #010_AGUSTIN</h2>
+    </div>
+
+    <div>
+        <span class="label">> DÍA:</span>
+        <span class="data" id="text-typing-1"></span>
+
+        <span class="label">> HORA:</span>
+        <span class="data">15:40 HS</span>
+
+        <span class="label">> UBICACIÓN:</span>
+        <span class="data">Santa Rosa 1782, Ituzaingó</span>
+
+        <div id="countdown-container">
+            <div style="font-size: 0.8rem; margin-bottom: 5px; color: #ffaaaa; text-transform: uppercase;">Cierre_de_puertas_en:</div>
+            <div id="timer">00:00:00:00</div>
+        </div>
+
+        <span class="label">> ADVERTENCIA_FINAL:</span>
+        <p class="instrucciones">Quinto cuerpo hallado en el Instituto de Danzas. El asesino serial sigue adentro. Necesitamos que entren, lo identifiquen y escapen a tiempo para alertar a las autoridades antes de que cometa el próximo crimen. Tienen solo 60 minutos. ¿Podrán hacerlo?</p>
+    </div>
+
+    <a href="https://wa.me/5491130881434?text=Agente%20confirmado.%20Iniciando%20secuencia%20de%20entrada." class="btn-confirmar">> CONFIRMAR SI TE ATREVES</a>
+</div>
+
+<script>
+    // --- MÁQUINA DE ESCRIBIR PARA EL DÍA ---
+    const text1 = "Viernes 27 de febrero";
+    const el1 = document.getElementById('text-typing-1');
+    let i = 0;
+
+    function typeWriter() {
+        if (i < text1.length) {
+            el1.innerHTML += text1.charAt(i);
+            i++;
+            setTimeout(typeWriter, Math.random() * 50 + 50); 
+        }
+    }
+    setTimeout(typeWriter, 1000);
+
+    // --- CRONÓMETRO ---
+    const fechaObjetivo = new Date(2026, 1, 27, 15, 40, 0).getTime();
+
+    const x = setInterval(function() {
+        const ahora = new Date().getTime();
+        const distancia = fechaObjetivo - ahora;
+
+        if (distancia < 0) {
+            clearInterval(x);
+            document.getElementById("timer").innerHTML = "ESTÁS MUERTO";
+            document.getElementById("timer").style.color = "#ff0000";
+            return;
+        }
+
+        const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+        const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+        const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+        const d = String(dias).padStart(2, '0');
+        const h = String(horas).padStart(2, '0');
+        const m = String(minutos).padStart(2, '0');
+        const s = String(segundos).padStart(2, '0');
+
+        document.getElementById("timer").innerHTML = `${d}:${h}:${m}:${s}`;
+    }, 1000);
+</script>
+
+</body>
+</html>
